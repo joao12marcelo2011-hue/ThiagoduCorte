@@ -187,6 +187,48 @@
     .nav-link.active {
       color: #B89352;
     }
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+    .svc-chip {
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .svc-chip.active {
+      background-color: #B89352;
+      color: #12100E;
+      border-color: #B89352;
+    }
+    .svc-chip.active .svc-chip-price {
+      color: #12100E;
+      opacity: 0.85;
+    }
+    @keyframes soft-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+    .dot-open {
+      animation: soft-pulse 2.2s ease-in-out infinite;
+    }
+    button:active, a:active {
+      transform: scale(0.985);
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid #B89352;
+      outline-offset: 2px;
+    }
+    details summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-icon {
+      transition: transform 200ms ease;
+    }
     #scroll-progress {
       height: 2px;
       background: linear-gradient(90deg, #B89352 0%, #CEA969 100%);
@@ -444,6 +486,11 @@
             Ver serviços
           </a>
         </div>
+
+        <a href="#servicos" aria-label="Rolar para serviços" class="hidden sm:inline-flex flex-col items-center gap-1.5 mt-12 text-cream/45 hover:text-brass transition-colors">
+          <span class="w-px h-7 bg-current opacity-60"></span>
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </a>
       </div>
 
       <!-- Rodapé sutil do hero com atalhos diretos -->
@@ -464,22 +511,22 @@
 
     <!-- BARRA DE ACESSO RÁPIDO -->
     <section aria-label="Acesso rápido" class="bg-walnut border-b border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-white/10 text-center">
-        <a href="#servicos" class="py-3.5 px-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] text-cream/85 hover:text-brass hover:bg-espresso/40 transition-colors flex items-center justify-center gap-2">
+      <div class="max-w-6xl mx-auto px-2 sm:px-8 grid grid-cols-4 divide-x divide-white/10 text-center">
+        <a href="#servicos" class="py-3 px-1 text-[11px] sm:text-xs font-medium text-cream/85 hover:text-brass transition-colors flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
           <i data-lucide="scissors" class="w-3.5 h-3.5 text-brass shrink-0"></i>
           <span>Cortes</span>
         </a>
-        <a href="#agendar" class="py-3.5 px-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] text-cream/85 hover:text-brass hover:bg-espresso/40 transition-colors flex items-center justify-center gap-2">
+        <a href="#agendar" class="py-3 px-1 text-[11px] sm:text-xs font-medium text-cream/85 hover:text-brass transition-colors flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
           <i data-lucide="calendar" class="w-3.5 h-3.5 text-brass shrink-0"></i>
           <span>Agendar</span>
         </a>
-        <a href="#depoimentos" class="py-3.5 px-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] text-cream/85 hover:text-brass hover:bg-espresso/40 transition-colors flex items-center justify-center gap-2">
+        <a href="#depoimentos" class="py-3 px-1 text-[11px] sm:text-xs font-medium text-cream/85 hover:text-brass transition-colors flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
           <i data-lucide="star" class="w-3.5 h-3.5 text-brass shrink-0"></i>
           <span>Clientes</span>
         </a>
-        <a href="#localizacao" class="py-3.5 px-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] text-cream/85 hover:text-brass hover:bg-espresso/40 transition-colors flex items-center justify-center gap-2">
+        <a href="#localizacao" class="py-3 px-1 text-[11px] sm:text-xs font-medium text-cream/85 hover:text-brass transition-colors flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
           <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brass shrink-0"></i>
-          <span>Horários e Mapa</span>
+          <span>Mapa</span>
         </a>
       </div>
     </section>
@@ -551,28 +598,42 @@
           </p>
         </div>
 
-        <form id="booking-form" class="space-y-7">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label for="wa-service" class="block text-[11px] uppercase tracking-[0.16em] text-cream/60 mb-2">Serviço</label>
-              <select id="wa-service"
-                      class="w-full h-12 px-4 bg-espresso border border-white/15 text-cream text-sm focus:outline-none focus:border-brass">
-                <option value="Corte social na tesoura (R$ 30)">Corte social na tesoura — R$ 30</option>
-                <option value="Degradê (R$ 30)">Degradê — R$ 30</option>
-                <option value="Corte social na tesoura e na máquina (R$ 25)">Corte social na tesoura e na máquina — R$ 25</option>
-                <option value="Tirar uma dúvida sobre valores ou horários">Outro / Tirar dúvida</option>
-              </select>
+        <form id="booking-form" class="space-y-6">
+          <div>
+            <span class="block text-xs font-medium text-cream/70 mb-2.5">1. Qual serviço?</span>
+            <div id="service-chips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Escolher serviço">
+              <button type="button" data-service-id="social-tesoura" data-wa-value="Corte social na tesoura (R$ 30)"
+                      class="svc-chip active px-4 py-3 border border-white/15 bg-espresso text-cream text-left flex items-center justify-between gap-3 hover:border-brass">
+                <span class="text-sm font-medium">Corte social na tesoura</span>
+                <span class="svc-chip-price text-xs text-brass tabular-nums shrink-0">R$ 30</span>
+              </button>
+              <button type="button" data-service-id="degrade" data-wa-value="Degradê (R$ 30)"
+                      class="svc-chip px-4 py-3 border border-white/15 bg-espresso text-cream text-left flex items-center justify-between gap-3 hover:border-brass">
+                <span class="text-sm font-medium">Degradê</span>
+                <span class="svc-chip-price text-xs text-brass tabular-nums shrink-0">R$ 30</span>
+              </button>
+              <button type="button" data-service-id="social-tesoura-maquina" data-wa-value="Corte social na tesoura e na máquina (R$ 25)"
+                      class="svc-chip px-4 py-3 border border-white/15 bg-espresso text-cream text-left flex items-center justify-between gap-3 hover:border-brass">
+                <span class="text-sm font-medium">Social tesoura e máquina</span>
+                <span class="svc-chip-price text-xs text-brass tabular-nums shrink-0">R$ 25</span>
+              </button>
+              <button type="button" data-service-id="duvida" data-wa-value="Tirar uma dúvida sobre valores ou horários"
+                      class="svc-chip px-4 py-3 border border-white/15 bg-espresso text-cream/85 text-left flex items-center justify-between gap-3 hover:border-brass">
+                <span class="text-sm font-medium">Outro assunto / Dúvida</span>
+                <span class="svc-chip-price text-xs text-cream/50 shrink-0">WhatsApp</span>
+              </button>
             </div>
-            <div>
-              <label for="wa-name" class="block text-[11px] uppercase tracking-[0.16em] text-cream/60 mb-2">Seu nome <span class="normal-case text-cream/40">(opcional)</span></label>
-              <input id="wa-name" type="text" placeholder="Como prefere ser chamado?"
-                     class="w-full h-12 px-4 bg-espresso border border-white/15 text-cream placeholder:text-cream/35 text-sm focus:outline-none focus:border-brass" />
-            </div>
+          </div>
+
+          <div>
+            <label for="wa-name" class="block text-xs font-medium text-cream/70 mb-2">2. Seu nome <span class="text-cream/40 font-normal">(opcional)</span></label>
+            <input id="wa-name" type="text" placeholder="Ex.: Davi"
+                   class="w-full h-11 px-4 bg-espresso border border-white/15 text-cream placeholder:text-cream/35 text-sm focus:outline-none focus:border-brass" />
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <span class="block text-[11px] uppercase tracking-[0.16em] text-cream/60 mb-2.5">Dia preferido</span>
+              <span class="block text-xs font-medium text-cream/70 mb-2.5">3. Dia</span>
               <div id="day-chips" class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Dia preferido">
                 <button type="button" data-day="hoje" class="chip-btn active h-10 px-2 border border-white/15 bg-espresso text-cream/85 text-xs tracking-wide hover:border-brass">Hoje</button>
                 <button type="button" data-day="amanhã" class="chip-btn h-10 px-2 border border-white/15 bg-espresso text-cream/85 text-xs tracking-wide hover:border-brass">Amanhã</button>
@@ -581,7 +642,7 @@
               </div>
             </div>
             <div>
-              <span class="block text-[11px] uppercase tracking-[0.16em] text-cream/60 mb-2.5">Turno</span>
+              <span class="block text-xs font-medium text-cream/70 mb-2.5">4. Turno</span>
               <div id="period-chips" class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Turno preferido">
                 <button type="button" data-period="qualquer horário disponível" class="chip-btn active h-10 px-2 border border-white/15 bg-espresso text-cream/85 text-xs tracking-wide hover:border-brass">Qualquer</button>
                 <button type="button" data-period="pela manhã" class="chip-btn h-10 px-2 border border-white/15 bg-espresso text-cream/85 text-xs tracking-wide hover:border-brass">Manhã</button>
@@ -687,6 +748,60 @@
       </div>
     </section>
 
+    <!-- DÚVIDAS RÁPIDAS -->
+    <section id="duvidas" class="bg-cream py-16 sm:py-20 border-t border-stone">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] text-brass font-semibold">Informações</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink font-medium mt-2">
+            Perguntas frequentes
+          </h2>
+        </div>
+
+        <div class="divide-y divide-stone border-y border-stone">
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-medium text-ink">
+              <span>Quais formas de pagamento vocês aceitam?</span>
+              <span class="faq-icon text-brass text-xl leading-none shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">
+              Aceitamos cartão de crédito, cartão de débito e pagamento por aproximação (NFC).
+            </p>
+          </details>
+
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-medium text-ink">
+              <span>Como funciona para agendar?</span>
+              <span class="faq-icon text-brass text-xl leading-none shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">
+              Escolha o corte, o dia e o turno na seção de agendamento acima e toque em enviar para abrir a conversa com a mensagem pronta no WhatsApp (81) 98562-1712.
+            </p>
+          </details>
+
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-medium text-ink">
+              <span>A barbearia atende crianças?</span>
+              <span class="faq-icon text-brass text-xl leading-none shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">
+              Sim, o atendimento também é voltado para crianças, em ambiente agradável e com banheiro no local.
+            </p>
+          </details>
+
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-medium text-ink">
+              <span>Onde fica a barbearia?</span>
+              <span class="faq-icon text-brass text-xl leading-none shrink-0" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">
+              Fica na Av. da Integração - Jardim Atlântico, Olinda - PE, CEP 53070-610. Você pode explorar o mapa interativo e traçar a rota logo abaixo.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- LOCALIZAÇÃO, HORÁRIOS E MAPA INTERATIVO -->
     <section id="localizacao" class="bg-espresso text-cream py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start reveal">
@@ -728,6 +843,11 @@
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
               Compartilhar
             </button>
+            <button id="vcard-btn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 border border-white/20 text-cream/85 hover:border-brass hover:text-brass text-xs uppercase tracking-[0.14em] transition-colors">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              Salvar contato
+            </button>
           </div>
 
           <div class="mt-10 pt-8 border-t border-white/10">
@@ -738,16 +858,16 @@
 
         <div class="lg:col-span-7">
           <div class="overflow-hidden border border-white/15 shadow-2xl bg-walnut">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-walnut border-b border-white/12">
-              <div class="flex items-center gap-1" role="group" aria-label="Estilo do mapa">
-                <button type="button" data-layer="street" class="layer-btn active px-3 py-1.5 text-[11px] uppercase tracking-wider font-medium text-cream transition-colors">Ruas</button>
-                <button type="button" data-layer="sat" class="layer-btn px-3 py-1.5 text-[11px] uppercase tracking-wider font-medium text-cream/80 hover:text-cream transition-colors">Satélite</button>
-                <button type="button" data-layer="light" class="layer-btn px-3 py-1.5 text-[11px] uppercase tracking-wider font-medium text-cream/80 hover:text-cream transition-colors">Claro</button>
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 bg-walnut border-b border-white/12">
+              <div class="flex items-center gap-0.5" role="group" aria-label="Estilo do mapa">
+                <button type="button" data-layer="street" class="layer-btn active px-2.5 py-1.5 text-[11px] font-medium text-cream transition-colors">Ruas</button>
+                <button type="button" data-layer="sat" class="layer-btn px-2.5 py-1.5 text-[11px] font-medium text-cream/80 hover:text-cream transition-colors">Satélite</button>
+                <button type="button" data-layer="light" class="layer-btn px-2.5 py-1.5 text-[11px] font-medium text-cream/80 hover:text-cream transition-colors">Claro</button>
               </div>
               <button id="recenter-btn" type="button" title="Centralizar no local" aria-label="Centralizar no local"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] uppercase tracking-wider text-brass hover:text-cream border border-brass/35 hover:border-brass transition-colors">
+                      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-brass hover:text-cream border border-brass/35 hover:border-brass transition-colors shrink-0">
                 <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
-                Centralizar
+                <span>Centralizar</span>
               </button>
             </div>
             <div id="barber-map" aria-label="Mapa interativo de Jardim Atlântico, Olinda"></div>
@@ -795,7 +915,7 @@
   </div>
 
   <!-- Barra fixa inferior no celular -->
-  <nav aria-label="Contato rápido" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-espresso/96 backdrop-blur border-t border-brass/30 grid grid-cols-3 text-xs">
+  <nav aria-label="Contato rápido" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-espresso border-t border-white/15 grid grid-cols-3 text-xs shadow-[0_-6px_20px_rgba(0,0,0,0.35)]">
     <a href="tel:+5581985621712" class="py-3 flex flex-col items-center gap-1 text-cream/90">
       <i data-lucide="phone" class="w-4 h-4 text-brass"></i>
       <span class="text-[10px] uppercase tracking-wider">Ligar</span>
@@ -861,6 +981,7 @@
       ];
 
       let selectedId = services[0].id;
+      let selectedWaValue = services[0].waValue;
       let selectedDay = 'hoje';
       let selectedPeriod = 'qualquer horário disponível';
       let activeQuoteIdx = 0;
@@ -979,21 +1100,19 @@
             '<div class="min-w-0">' +
               '<span class="block font-serif text-2xl sm:text-[1.9rem] text-ink leading-snug">' + svc.name + '</span>' +
               '<span class="block text-[11px] uppercase tracking-[0.14em] mt-1 ' + (isSelected ? 'text-brass font-medium' : 'text-muted') + '">' +
-                (isSelected ? 'Selecionado para agendamento' : 'Toque para agendar') +
+                (isSelected ? '✓ Selecionado' : 'Escolher →') +
               '</span>' +
             '</div>' +
             '<span class="font-sans text-lg sm:text-xl font-medium text-ink tabular-nums shrink-0">' + svc.price + '</span>';
 
           btn.addEventListener('click', function () {
             selectedId = svc.id;
-            const sel = document.getElementById('wa-service');
-            if (sel) {
-              sel.value = svc.waValue;
-              updateWaMessage();
-            }
+            selectedWaValue = svc.waValue;
+            syncServiceChips();
+            updateWaMessage();
             renderServices();
             const target = document.getElementById('agendar');
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
 
           list.appendChild(btn);
@@ -1059,7 +1178,7 @@
           }
         }
         if (isOpen) {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 dot-open';
           txt.textContent = 'Aberto agora · até ' + fmtMin(end);
         } else if (next !== null) {
           dot.className = 'w-2 h-2 rounded-full bg-brass';
@@ -1070,14 +1189,19 @@
         }
       }
 
+      function syncServiceChips() {
+        document.querySelectorAll('#service-chips .svc-chip').forEach(function (chip) {
+          chip.classList.toggle('active', chip.getAttribute('data-service-id') === selectedId);
+        });
+      }
+
       function buildMsg() {
-        const svc = document.getElementById('wa-service').value;
         const name = document.getElementById('wa-name').value.trim();
         const hello = name ? 'Olá, Thiago! Aqui é ' + name + '.' : 'Olá, Thiago!';
-        if (svc === 'Tirar uma dúvida sobre valores ou horários') {
+        if (selectedId === 'duvida') {
           return hello + ' Gostaria de confirmar os horários disponíveis.';
         }
-        return hello + ' Gostaria de saber se há horário ' + selectedDay + ' (' + selectedPeriod + ') para ' + svc + '.';
+        return hello + ' Gostaria de saber se há horário ' + selectedDay + ' (' + selectedPeriod + ') para ' + selectedWaValue + '.';
       }
 
       function updateWaMessage() {
@@ -1204,7 +1328,7 @@
           '</div>';
 
         const marker = L.marker([LAT, LNG], { icon: icon }).addTo(map);
-        marker.bindPopup(popup);
+        marker.bindPopup(popup, { autoPanPadding: [24, 24] });
 
         document.querySelectorAll('.layer-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1258,19 +1382,20 @@
         });
       }
 
-      ['wa-service', 'wa-name'].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('input', updateWaMessage);
-        el.addEventListener('change', function () {
-          if (id === 'wa-service') {
-            const m = services.find(function (s) { return s.waValue === el.value; });
-            selectedId = m ? m.id : null;
-            renderServices();
-          }
+      document.querySelectorAll('#service-chips .svc-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedId = chip.getAttribute('data-service-id');
+          selectedWaValue = chip.getAttribute('data-wa-value');
+          syncServiceChips();
+          renderServices();
           updateWaMessage();
         });
       });
+
+      const nameInput = document.getElementById('wa-name');
+      if (nameInput) {
+        nameInput.addEventListener('input', updateWaMessage);
+      }
 
       const waCopyBtn = document.getElementById('wa-copy-btn');
       if (waCopyBtn) {
@@ -1293,6 +1418,31 @@
         });
       }
 
+      const vcardBtn = document.getElementById('vcard-btn');
+      if (vcardBtn) {
+        vcardBtn.addEventListener('click', function () {
+          const vcf = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'FN:ThiagoduCortes',
+            'ORG:ThiagoduCortes',
+            'TEL;TYPE=CELL,VOICE:+5581985621712',
+            'ADR;TYPE=WORK:;;Av. da Integração - Jardim Atlântico;Olinda;PE;53070-610;Brasil',
+            'END:VCARD'
+          ].join('\r\n');
+          const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ThiagoduCortes.vcf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Contato pronto para salvar');
+        });
+      }
+
       const shareBtn = document.getElementById('share-btn');
       if (shareBtn) {
         shareBtn.addEventListener('click', function () {
@@ -1308,6 +1458,33 @@
           }
         });
       }
+
+      // Nomes reais dos dias nos botões "Hoje" e "Amanhã"
+      (function labelDynamicDays() {
+        const shortWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const now = getNowInRecife();
+        const todayChip = document.querySelector('#day-chips button[data-day="hoje"]');
+        const tomorrowChip = document.querySelector('#day-chips button[data-day="amanhã"]');
+        if (todayChip) todayChip.textContent = 'Hoje · ' + shortWeek[now.dayIndex];
+        if (tomorrowChip) tomorrowChip.textContent = 'Amanhã · ' + shortWeek[(now.dayIndex + 1) % 7];
+      })();
+
+      // Lembrar nome digitado entre visitas (com try/catch seguro)
+      (function restoreVisitorName() {
+        const input = document.getElementById('wa-name');
+        if (!input) return;
+        try {
+          const saved = localStorage.getItem('thiagoducortes_nome');
+          if (saved && !input.value) input.value = saved;
+        } catch (err) {}
+        input.addEventListener('input', function () {
+          try {
+            const v = input.value.trim();
+            if (v) localStorage.setItem('thiagoducortes_nome', v);
+            else localStorage.removeItem('thiagoducortes_nome');
+          } catch (err) {}
+        });
+      })();
 
       renderServices();
       renderHoursAndStatus();
